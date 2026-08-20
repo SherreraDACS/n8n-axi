@@ -1,0 +1,91 @@
+{
+  "name": "gestionar_citas",
+  "id": "gitMutateHuli0001",
+  "active": false,
+  "versionId": "fixture-mutate-001",
+  "meta": {},
+  "tags": [],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "timezone": "America/Costa_Rica"
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "n2",
+      "name": "Get a row",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [200, 0],
+      "parameters": {
+        "operation": "get",
+        "tableId": "huli_secrets"
+      }
+    },
+    {
+      "id": "n3",
+      "name": "get_token",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [400, 0],
+      "parameters": {
+        "method": "POST",
+        "url": "https://auth.example.test/oauth/token"
+      }
+    },
+    {
+      "id": "n4",
+      "name": "crear",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [600, 0],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.huli.io/practice/v2/appointment"
+      }
+    },
+    {
+      "id": "n5",
+      "name": "confirm",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [800, 0],
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://api.huli.io/practice/v2/appointment/{{ $json.id_event }}/patient-confirm"
+      }
+    },
+    {
+      "id": "n6",
+      "name": "cancel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1000, 0],
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://api.huli.io/practice/v2/appointment/{{ $json.id_event }}/cancel"
+      }
+    },
+    {
+      "id": "n7",
+      "name": "confirm_insert_or_update",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.4,
+      "position": [1200, 0],
+      "parameters": {
+        "operation": "upsert",
+        "schema": {"__rl": true, "mode": "list", "value": "public"}
+      }
+    }
+  ],
+  "connections": {}
+}

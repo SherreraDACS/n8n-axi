@@ -1,0 +1,35 @@
+{
+  "name": "url_calendar",
+  "id": "gitReadUrlCal0001",
+  "active": false,
+  "versionId": "fixture-url-001",
+  "meta": {},
+  "tags": [],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "n2",
+      "name": "Shorten URL",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [220, 0],
+      "parameters": {
+        "method": "GET",
+        "url": "=https://tinyurl.example.test/api-create.php?url={{ encodeURIComponent($json.calendar_link) }}"
+      }
+    }
+  ],
+  "connections": {}
+}

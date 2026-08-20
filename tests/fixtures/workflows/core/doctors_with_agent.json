@@ -1,0 +1,63 @@
+{
+  "name": "doctors_with_agent",
+  "id": "gitReadDoctors001",
+  "active": false,
+  "versionId": "fixture-read-001",
+  "meta": {},
+  "tags": [],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "timezone": "America/Costa_Rica"
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "n2",
+      "name": "Select doctors",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.4,
+      "position": [220, 0],
+      "parameters": {
+        "operation": "select",
+        "schema": {"__rl": true, "mode": "list", "value": "public"},
+        "table": {"__rl": true, "mode": "list", "value": "huli_doctors_agent"}
+      }
+    },
+    {
+      "id": "n3",
+      "name": "get_token",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0],
+      "parameters": {
+        "method": "POST",
+        "url": "https://auth.example.test/oauth/token"
+      }
+    },
+    {
+      "id": "n4",
+      "name": "list_doctors",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [660, 0],
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.huli.io/practice/v2/doctor/{{ $json.id_user }}"
+      }
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [[{"node": "Select doctors", "type": "main", "index": 0}]]
+    }
+  }
+}

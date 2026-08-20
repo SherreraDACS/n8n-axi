@@ -1,0 +1,36 @@
+{
+  "name": "OBS - Agent Logger",
+  "id": "gitWriteObsLog001",
+  "active": false,
+  "versionId": "fixture-write-001",
+  "meta": {},
+  "tags": [],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "n2",
+      "name": "Insert log row",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.4,
+      "position": [220, 0],
+      "parameters": {
+        "operation": "insert",
+        "schema": {"__rl": true, "mode": "list", "value": "public"},
+        "table": {"__rl": true, "mode": "list", "value": "agent_conversation_log"}
+      }
+    }
+  ],
+  "connections": {}
+}

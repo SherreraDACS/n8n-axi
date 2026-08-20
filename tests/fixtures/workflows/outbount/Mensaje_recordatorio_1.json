@@ -1,0 +1,58 @@
+{
+  "name": "Mensaje_recordatorio_1",
+  "id": "gitMsgRemind00001",
+  "active": false,
+  "versionId": "fixture-msg-001",
+  "meta": {},
+  "tags": [],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "timezone": "America/Costa_Rica"
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "n2",
+      "name": "Select appointments",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.4,
+      "position": [220, 0],
+      "parameters": {
+        "operation": "select",
+        "schema": {"__rl": true, "mode": "list", "value": "public"}
+      }
+    },
+    {
+      "id": "n3",
+      "name": "Send reminder",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [440, 0],
+      "parameters": {
+        "operation": "send",
+        "messageType": "template"
+      }
+    },
+    {
+      "id": "n4",
+      "name": "Mark SENT",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.4,
+      "position": [660, 0],
+      "parameters": {
+        "operation": "update",
+        "schema": {"__rl": true, "mode": "list", "value": "public"}
+      }
+    }
+  ],
+  "connections": {}
+}

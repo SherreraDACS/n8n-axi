@@ -1,0 +1,37 @@
+{
+  "name": "dirty_api_key_pindata",
+  "id": "dirtyPinData00001",
+  "active": false,
+  "versionId": "fixture-dirty-001",
+  "meta": {},
+  "tags": [],
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "Get a row",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {
+        "operation": "get",
+        "tableId": "huli_secrets"
+      }
+    }
+  ],
+  "connections": {},
+  "pinData": {
+    "Get a row": [
+      {
+        "json": {
+          "api_key": "TEST_PLACEHOLDER_NOT_A_LIVE_SECRET",
+          "id_number": "000000000",
+          "phone_number": "+10000000000"
+        }
+      }
+    ]
+  }
+}
